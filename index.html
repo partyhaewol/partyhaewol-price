@@ -262,6 +262,129 @@
       padding: 24px 10px 10px;
     }
 
+    /* 채널 링크 */
+    .hero-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .hero-quick a,
+    .hero-quick button {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid #f0ddd7;
+      background: #fffaf8;
+      color: #9c5d6e;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .hero-quick a:hover,
+    .hero-quick button:hover {
+      background: #faeef2;
+    }
+
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .channel-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid #f0ddd7;
+      background: #fffdfc;
+      color: #4f4744;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .channel-btn:hover,
+    .channel-btn:focus-visible {
+      background: #fff4f1;
+      border-color: #e6c6bd;
+    }
+
+    .channel-btn:active {
+      transform: scale(0.98);
+    }
+
+    .channel-btn .ch-icon {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #faeef2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+
+    .channel-btn .ch-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .channel-btn .ch-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #8a7b74;
+      word-break: break-all;
+    }
+
+    .channel-btn.accent {
+      background: #fff4f6;
+      border-color: #efcdd7;
+    }
+
+    .channel-btn.accent .ch-icon {
+      background: #f6dbe3;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translate(-50%, 20px);
+      background: #473c38;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     .tag {
       display: inline-block;
       margin-top: 10px;
@@ -324,6 +447,10 @@
         flex-direction: column;
         align-items: flex-start;
       }
+
+      .channel-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -345,6 +472,13 @@
         </p>
         <div class="notice-bar">
           <strong>기본 포함</strong> : 입구 장식, 게스트 테이블 조화 장식, 간단 돌잡이 진행
+        </div>
+        <div class="hero-quick" aria-label="빠른 링크">
+          <a href="tel:010-2712-5378">📞 010-2712-5378</a>
+          <button type="button" class="copy-kakao" aria-label="카카오톡 아이디 pinocc2 복사">💬 카톡 pinocc2</button>
+          <a href="https://blog.naver.com/pinocc2" target="_blank" rel="noopener">📝 블로그</a>
+          <a href="https://www.instagram.com/partyhaewol/" target="_blank" rel="noopener">📷 인스타</a>
+          <a href="http://www.partyheawol.com" target="_blank" rel="noopener">🌐 홈페이지</a>
         </div>
       </div>
     </section>
@@ -735,6 +869,54 @@
       </div>
     </section>
 
+    <!-- 상담 · 채널 링크 -->
+    <section class="section-card" id="contact">
+      <h2 class="section-title">💌 상담 · 예약</h2>
+      <p class="section-sub">탭하면 바로 전화·이동돼요. 카카오톡 ID는 누르면 복사됩니다.</p>
+
+      <div class="channel-grid">
+        <a class="channel-btn accent" href="tel:010-2712-5378">
+          <span class="ch-icon">📞</span>
+          <span class="ch-text">전화 상담<span class="ch-sub">010-2712-5378</span></span>
+        </a>
+
+        <button type="button" class="channel-btn accent copy-kakao" aria-label="카카오톡 아이디 pinocc2 복사">
+          <span class="ch-icon">💬</span>
+          <span class="ch-text">카카오톡 상담<span class="ch-sub">pinocc2 · 탭하면 복사돼요</span></span>
+        </button>
+
+        <a class="channel-btn" href="http://www.partyheawol.com" target="_blank" rel="noopener">
+          <span class="ch-icon">🌐</span>
+          <span class="ch-text">파티해월 홈페이지<span class="ch-sub">www.partyheawol.com</span></span>
+        </a>
+
+        <a class="channel-btn" href="https://blog.naver.com/pinocc2" target="_blank" rel="noopener">
+          <span class="ch-icon">📝</span>
+          <span class="ch-text">네이버 블로그<span class="ch-sub">blog.naver.com/pinocc2</span></span>
+        </a>
+
+        <a class="channel-btn" href="https://www.instagram.com/partyhaewol/" target="_blank" rel="noopener">
+          <span class="ch-icon">📷</span>
+          <span class="ch-text">인스타그램 · 돌잔치 백일상<span class="ch-sub">@partyhaewol</span></span>
+        </a>
+
+        <a class="channel-btn" href="https://www.instagram.com/partyhaewol_wedding/" target="_blank" rel="noopener">
+          <span class="ch-icon">💍</span>
+          <span class="ch-text">인스타그램 · 스몰웨딩<span class="ch-sub">@partyhaewol_wedding</span></span>
+        </a>
+
+        <a class="channel-btn" href="https://www.instagram.com/partyheawol_elder/" target="_blank" rel="noopener">
+          <span class="ch-icon">🌼</span>
+          <span class="ch-text">인스타그램 · 칠순 팔순 어르신<span class="ch-sub">@partyheawol_elder</span></span>
+        </a>
+
+        <a class="channel-btn" href="https://partyhaewol.github.io/elderlyset-price/" target="_blank" rel="noopener">
+          <span class="ch-icon">📋</span>
+          <span class="ch-text">어르신 상차림 가격표<span class="ch-sub">partyhaewol.github.io/elderlyset-price</span></span>
+        </a>
+      </div>
+    </section>
+
     <footer class="footer">
       <strong>파티해월</strong><br />
       출장 상차림 · 돌잔치 · 웨딩 · 어르신 잔치<br />
@@ -742,5 +924,56 @@
     </footer>
 
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    var KAKAO_ID = 'pinocc2';
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+
+    function showToast(html) {
+      toast.innerHTML = html;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2300);
+    }
+
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyKakao() {
+      var msg = '카카오톡에서 <b>pinocc2</b> 검색해 상담해 주세요';
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(KAKAO_ID).then(function () {
+          showToast('카카오톡 ID <b>pinocc2</b> 복사 완료');
+        }, function () {
+          showToast(legacyCopy(KAKAO_ID) ? '카카오톡 ID <b>pinocc2</b> 복사 완료' : msg);
+        });
+      } else {
+        showToast(legacyCopy(KAKAO_ID) ? '카카오톡 ID <b>pinocc2</b> 복사 완료' : msg);
+      }
+    }
+
+    var nodes = document.querySelectorAll('.copy-kakao');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].addEventListener('click', copyKakao);
+    }
+  })();
+  </script>
 </body>
 </html>
