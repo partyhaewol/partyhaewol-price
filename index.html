@@ -265,9 +265,15 @@
     /* 채널 링크 */
     .hero-quick {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
       margin-top: 14px;
+    }
+
+    .hero-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .hero-quick a,
@@ -451,6 +457,20 @@
       .channel-grid {
         grid-template-columns: 1fr;
       }
+
+      .hero-quick {
+        gap: 6px;
+      }
+
+      .hero-quick-row {
+        gap: 4px;
+      }
+
+      .hero-quick a,
+      .hero-quick button {
+        padding: 6px 8px;
+        font-size: 12px;
+      }
     }
   </style>
 </head>
@@ -474,11 +494,19 @@
           <strong>기본 포함</strong> : 입구 장식, 게스트 테이블 조화 장식, 간단 돌잡이 진행
         </div>
         <div class="hero-quick" aria-label="빠른 링크">
-          <a href="tel:010-2712-5378">📞 010-2712-5378</a>
-          <button type="button" class="copy-kakao" aria-label="카카오톡 아이디 pinocc2 복사">💬 카톡 pinocc2</button>
-          <a href="https://blog.naver.com/pinocc2" target="_blank" rel="noopener">📝 블로그</a>
-          <a href="https://www.instagram.com/partyhaewol/" target="_blank" rel="noopener">📷 인스타</a>
-          <a href="http://www.partyheawol.com" target="_blank" rel="noopener">🌐 홈페이지</a>
+          <div class="hero-quick-row">
+            <a href="tel:010-2712-5378">📞 010-2712-5378</a>
+            <button type="button" class="copy-kakao" aria-label="카카오톡 아이디 pinocc2 복사">💬 카톡 pinocc2</button>
+          </div>
+          <div class="hero-quick-row">
+            <a href="http://www.partyheawol.com" target="_blank" rel="noopener">🌐 홈페이지</a>
+            <a href="https://blog.naver.com/pinocc2" target="_blank" rel="noopener">📝 블로그</a>
+          </div>
+          <div class="hero-quick-row">
+            <a href="https://www.instagram.com/partyhaewol/" target="_blank" rel="noopener">📷 돌·백일 인스타</a>
+            <a href="https://www.instagram.com/partyhaewol_wedding/" target="_blank" rel="noopener">💍 웨딩 인스타</a>
+            <a href="https://www.instagram.com/partyheawol_elder/" target="_blank" rel="noopener">🌼 어르신 인스타</a>
+          </div>
         </div>
       </div>
     </section>
